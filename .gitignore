@@ -1,0 +1,46 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables / secrets
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large data file — downloaded on demand by ingestion/mitre_client.py
+enterprise-attack.json
+
+# Generated data artifacts (regenerate via the pipeline; see README)
+data/raw/*.json
+data/processed/*.csv
+data/processed/*.json
+data/models/*.pkl
+data/models/*.meta.json
+data/models/*.json
+data/reports/*.json
+data/alerts/*.json
+data/chroma/
+
+# Keep the directory placeholders
+!data/**/.gitkeep
+
+# Test / coverage / scratch
+.pytest_cache/
+htmlcov/
+.coverage
+test_output.txt
+test_results.txt

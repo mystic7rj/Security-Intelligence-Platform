@@ -1,0 +1,38 @@
+# Pinned to the exact versions this project is developed and tested against
+# (Python 3.11-3.14). Regenerate with: pip freeze.
+
+# Core configuration and validation
+pydantic==2.12.5
+pydantic-settings==2.13.1
+python-dotenv==1.2.2
+
+# HTTP clients
+requests==2.32.5
+httpx==0.28.1
+
+# Testing
+pytest==9.0.2
+
+# MITRE ATT&CK
+mitreattack-python==5.4.3
+stix2==3.0.2
+
+# Data processing
+pandas==3.0.1
+numpy==2.4.3
+
+# Machine learning
+scikit-learn==1.8.0
+joblib==1.5.3
+torch==2.11.0
+
+# Vector database and embeddings
+chromadb==1.5.5
+sentence-transformers==5.3.0
+
+# LLM integration
+openai==2.29.0
+
+# CLI
+click==8.3.1
+rich==14.3.3
