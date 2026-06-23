@@ -39,6 +39,11 @@ data/chroma/
 # Keep the directory placeholders
 !data/**/.gitkeep
 
+# Frontend (Node) build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
 # Test / coverage / scratch
 .pytest_cache/
 htmlcov/
