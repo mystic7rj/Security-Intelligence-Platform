@@ -210,6 +210,72 @@ python -m cli.app search by-severity --level critical
 python -m cli.app report generate     # Generate executive report
 ```
 
+## Web UI
+
+A **FastAPI** service exposes the platform over REST/JSON, with two ways to view it:
+a **no-build static UI** (served by FastAPI itself — no Node required) and a canonical
+**React + Vite (TypeScript)** app in `frontend/`. Both ship five views:
+
+- **Dashboard** — severity counts, top MITRE techniques, source breakdown, active model + metrics.
+- **Semantic Search** — vector search over the threat corpus (local embeddings, no API key).
+- **Severity Prediction** — predict a CVE description's severity bucket from text + metadata.
+- **Alerts & Correlation** — operational alerts and correlated threat groups with impact scores.
+- **Reports** — browse and generate plain-language executive reports.
+
+### Start the API (and the no-build UI)
+
+```bash
+python -m scripts.run_api          # or: uvicorn api.server:app --reload --port 8000
+```
+
+Then open:
+
+- **http://localhost:8000/ui/** — the full UI (loads React from a CDN; no build step).
+- **http://localhost:8000/docs** — interactive Swagger API docs.
+
+Endpoints:
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| GET | `/api/health` | Liveness + app identity |
+| GET | `/api/model` | Selected model name + evaluation metrics |
+| GET | `/api/dashboard/summary` | Severity counts, top MITRE, source breakdown, active alerts |
+| POST | `/api/predict` | Predict a CVE description's severity bucket |
+| GET | `/api/search?q=&k=` | Semantic search over the vector store |
+| GET | `/api/threats/{record_id}` | Fetch one stored threat record |
+| GET | `/api/alerts` | Operational alerts (latest persisted batch) |
+| GET | `/api/correlation/groups` | Correlated threat groups + impact (persisted batch) |
+| GET | `/api/reports` | List saved executive reports |
+| GET | `/api/reports/{filename}` | Full content of one report |
+| POST | `/api/reports/generate?limit=` | Generate + save a report (no LLM key needed) |
+
+### Correlation is a batch job
+
+Correlation is O(N²) over the record set, so it's **not** run per request. Generate the
+alerts + correlation-group artifacts the Alerts view reads with:
+
+```bash
+python -m scripts.generate_correlation --limit 1000   # caps records for bounded runtime
+```
+
+This writes `data/alerts/alerts_*.json` and `data/alerts/correlation_groups.json`. Until you
+run it, the Alerts view shows an empty state. (The CLI `analyze correlate` remains available too.)
+
+### Run the React/Vite frontend (optional)
+
+The richer source app lives in `frontend/`. In dev it proxies `/api` to the backend on port 8000:
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173
+```
+
+> **Note:** `npm run dev`/`build` rely on Vite's native binaries (rollup/esbuild). On Windows
+> with **Smart App Control** enabled these may be blocked (`"An Application Control policy has
+> blocked this file"`). If so, either use the no-build UI at `/ui/`, or run the frontend under
+> WSL/Docker/another machine. The no-build UI requires none of this.
+
 ## Project Structure
 
 ```

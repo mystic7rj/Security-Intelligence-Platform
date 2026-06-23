@@ -36,3 +36,7 @@ openai==2.29.0
 # CLI
 click==8.3.1
 rich==14.3.3
+
+# Web API
+fastapi==0.121.2
+uvicorn[standard]==0.39.0
